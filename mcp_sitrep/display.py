@@ -69,6 +69,11 @@ def show_info(message: str) -> None:
     console.print(f"[cyan]{message}[/cyan]")
 
 
+def show_tool_call(tool_name: str, args: dict[str, Any]) -> None:
+    args_str = ", ".join(f"{k}={v!r}" for k, v in args.items())
+    console.print(f"[dim]  → [bold]{tool_name}[/bold]({args_str})[/dim]")
+
+
 def show_mcp_tools(tools: list[Any]) -> None:
     if not tools:
         console.print(Panel("[yellow]El servidor no expone ningún tool vía MCP.[/yellow]", title="Tools MCP", border_style="yellow"))

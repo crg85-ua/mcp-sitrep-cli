@@ -63,7 +63,7 @@ async def call_parking(
 # --- Llamadas via protocolo MCP (Streamable HTTP Transport) ---
 
 async def list_mcp_tools() -> list[dict[str, Any]]:
-    """Conecta al servidor MCP y devuelve la lista de tools registrados."""
+    """Conecta al servidor MCP y devuelve la lista de tools con su esquema de parámetros."""
     try:
         async with streamablehttp_client(settings.mcp.mcp_endpoint) as (read, write, _):
             async with ClientSession(read, write) as session:
@@ -73,6 +73,7 @@ async def list_mcp_tools() -> list[dict[str, Any]]:
                     {
                         "name": tool.name,
                         "description": tool.description or "",
+                        "input_schema": tool.inputSchema or {},
                     }
                     for tool in result.tools
                 ]
