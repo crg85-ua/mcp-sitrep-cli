@@ -18,8 +18,8 @@ async def run_cli() -> None:
     display.show_info(
         "Escribe tu consulta en lenguaje natural. "
         "El asistente elegirá y ejecutará las herramientas necesarias.\n"
-        "Espacios disponibles: Playa del Arenal (PlayaArenal_1), "
-        "Playa La Grava (PlayaGrava_2), Puerto Náutico (PuertoJavea_3).\n"
+        "Espacios disponibles: Playa del Arenal, "
+        "Centro Histórico, Puerto Náutico.\n"
         "Escribe 'salir' para terminar.\n"
     )
 

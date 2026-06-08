@@ -15,10 +15,10 @@ _SYSTEM_INSTRUCTION = (
     "los datos. Responde siempre en español, de forma clara y concisa.\n\n"
     "Los espacios monitorizados y sus identificadores son:\n"
     "  - PlayaArenal_1  → Playa del Arenal (aparcamiento, clima y aforo)\n"
-    "  - PlayaGrava_2   → Playa La Grava / Centro Histórico (aparcamiento, clima y aforo)\n"
+    "  - CentroHistorico_2 → Centro Histórico (aparcamiento, clima y aforo)\n"
     "  - PuertoJavea_3  → Puerto Náutico de Jávea (aparcamiento, clima y aforo)\n\n"
     "Cuando el usuario mencione un espacio por su nombre en lenguaje natural (p. ej. 'la playa del arenal', "
-    "'la grava', 'el puerto'), tradúcelo al identificador correspondiente antes de llamar a la herramienta. "
+    "'el centro histórico', 'el puerto'), tradúcelo al identificador correspondiente antes de llamar a la herramienta. "
     "Si la referencia es ambigua o no coincide con ningún espacio, muestra la lista anterior y pide "
     "aclaración antes de llamar a ninguna herramienta."
 )
