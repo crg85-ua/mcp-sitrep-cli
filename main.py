@@ -1,6 +1,6 @@
 import asyncio
 
-from mcp_sitrep.cli import run_cli
+from mcp_sitrep.host import run_cli
 
 
 def main() -> None:

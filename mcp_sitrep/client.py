@@ -1,11 +1,9 @@
 import json
 from collections.abc import Callable
-from typing import Any, Optional
+from typing import Any
 
-import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
-
 from mcp_sitrep.config import settings
 
 
@@ -15,52 +13,6 @@ class MCPConnectionError(Exception):
         self.server_url = server_url
         self.original = original
 
-
-async def _post(url: str, payload: dict[str, Any]) -> dict[str, Any]:
-    try:
-        async with httpx.AsyncClient(timeout=settings.mcp.timeout) as client:
-            response = await client.post(url, json=payload)
-            response.raise_for_status()
-            return response.json()
-    except (httpx.ConnectError, httpx.TimeoutException, httpx.TransportError) as exc:
-        raise MCPConnectionError(url, exc) from exc
-    except Exception as exc:
-        raise MCPConnectionError(url, exc) from exc
-
-
-async def call_weather(
-    id_espacio: str,
-    include_safety_recommendations: bool,
-    include_trend_analysis: bool,
-) -> dict[str, Any]:
-    return await _post(settings.mcp.weather_tool, {
-        "idEspacio": id_espacio,
-        "includeSafetyRecommendations": include_safety_recommendations,
-        "includeTrendAnalysis": include_trend_analysis,
-    })
-
-
-async def call_occupancy(
-    id_espacio: str,
-    include_alerts: bool,
-) -> dict[str, Any]:
-    return await _post(settings.mcp.occupancy_tool, {
-        "idEspacio": id_espacio,
-        "includeAlerts": include_alerts,
-    })
-
-
-async def call_parking(
-    id_espacio: str,
-    fecha: Optional[str],
-) -> dict[str, Any]:
-    return await _post(settings.mcp.parking_tool, {
-        "idEspacio": id_espacio,
-        "fecha": fecha,
-    })
-
-
-# --- Llamadas via protocolo MCP (Streamable HTTP Transport) ---
 
 async def list_mcp_tools() -> list[dict[str, Any]]:
     """Conecta al servidor MCP y devuelve la lista de tools con su esquema de parámetros."""
@@ -104,37 +56,3 @@ async def call_tool_via_mcp(
     except Exception as exc:
         raise MCPConnectionError(settings.mcp.mcp_endpoint, exc) from exc
 
-
-async def call_weather_mcp(
-    id_espacio: str,
-    include_safety_recommendations: bool,
-    include_trend_analysis: bool,
-    on_initialized: Callable | None = None,
-) -> dict[str, Any]:
-    return await call_tool_via_mcp("get_weather_analysis_with_ai", {
-        "idEspacio": id_espacio,
-        "includeSafetyRecommendations": include_safety_recommendations,
-        "includeTrendAnalysis": include_trend_analysis,
-    }, on_initialized=on_initialized)
-
-
-async def call_occupancy_mcp(
-    id_espacio: str,
-    include_alerts: bool,
-    on_initialized: Callable | None = None,
-) -> dict[str, Any]:
-    return await call_tool_via_mcp("get_occupancy_analysis_with_ai", {
-        "idEspacio": id_espacio,
-        "includeAlerts": include_alerts,
-    }, on_initialized=on_initialized)
-
-
-async def call_parking_mcp(
-    id_espacio: str,
-    fecha: Optional[str],
-    on_initialized: Callable | None = None,
-) -> dict[str, Any]:
-    return await call_tool_via_mcp("get_parking_analysis_with_ai", {
-        "idEspacio": id_espacio,
-        "fecha": fecha,
-    }, on_initialized=on_initialized)
